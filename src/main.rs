@@ -41,6 +41,8 @@ async fn main() {
             draw_line(p1.x, p1.y, p2.x, p2.y, 2.0, WHITE);
 
             let distancia = p1.distance(p2);
+            let coseno = (p2.x - p1.x) / distancia;
+            let seno = (p2.y - p1.y) / distancia;
 
             draw_text(
                 &format!("Distancia: {:.2} px", distancia),
@@ -48,6 +50,20 @@ async fn main() {
                 30.0,
                 30.0,
                 YELLOW,
+            );
+            draw_text(
+                &format!("Coseno: {:.2}", coseno),
+                20.0,
+                60.0,
+                30.0,
+                YELLOW,
+            );
+            draw_text(
+                &format!("Seno: {:.2}", seno),
+                20.0,
+                90.0,
+                30.0,
+                RED,
             );
         }
 
